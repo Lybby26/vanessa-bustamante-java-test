@@ -1,9 +1,7 @@
 package com.test.transaction.app;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.test.transaction.model.Transaction;
+import com.test.transaction.service.TransactionService;
+import com.test.transaction.service.impl.TransactionServiceImpl;
 import com.test.transaction.utils.TransactionUtils;
 
 @RestController
@@ -20,16 +20,19 @@ public class TransactionController {
 
 	@PostMapping("/addTransaction/add/{userId}")
 	public Transaction addTransaction(@PathVariable String userId,@RequestBody Transaction transactionData) {
-		//Transaction tr = new Transaction();
+		Transaction tr = new Transaction();
+		TransactionService transServImpl = new TransactionServiceImpl();
 		if(TransactionUtils.isValidData(transactionData)) {
-		UUID transactionId = UUID.randomUUID();
-		transactionData.setDate(LocalDate.now());
-		transactionData.setTransaction_id("VBADD" + transactionId.toString());
+			try {
+				tr = transServImpl.addTransaction(transactionData);
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
 
 		}else {
 			transactionData.setDescription("ERROR:Missing data");
 		}
-		return transactionData;
+		return tr;
 	}
 	
 	
@@ -37,8 +40,15 @@ public class TransactionController {
 
 	@GetMapping("/showTransaction/{userId}/{transactionId}")
 	public List<Transaction> showTransaction(@PathVariable String userId,@PathVariable String transactionId) {
+		TransactionService transServImpl = new TransactionServiceImpl();
 		List<Transaction> tr = new ArrayList<>();
+		try {
+			tr = transServImpl.showTransaction(userId, transactionId);
+		} catch (Exception e) {
 
+			e.printStackTrace();
+		}
+		
 		return tr;
 	}
 	
@@ -46,8 +56,14 @@ public class TransactionController {
 
 	@GetMapping("/listTransactions/{userId}")
 	public List <Transaction> listTransaction(@PathVariable String userId) {		
+		TransactionService transServImpl = new TransactionServiceImpl();
 		List <Transaction> tr = new ArrayList<Transaction>();
+		try {
+			tr = transServImpl.listTransactionsByUser(userId);
+		} catch (Exception e) {
 
+			e.printStackTrace();
+		}
 		
 		return tr;
 	}
