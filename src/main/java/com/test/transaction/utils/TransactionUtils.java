@@ -1,5 +1,8 @@
 package com.test.transaction.utils;
 
+import java.math.BigDecimal;
+import java.util.List;
+
 import com.test.transaction.model.Transaction;
 
 public class TransactionUtils {
@@ -14,4 +17,15 @@ public class TransactionUtils {
 			return isSuccess;
 
      }
+	
+	
+	
+	public static BigDecimal sumAmount(List<Transaction> transactionList) {
+		BigDecimal sum = new BigDecimal(0);
+		for (Transaction transaction : transactionList) {
+			sum = sum.add(transaction.getAmount());			
+		}
+		return sum;	
+	}
+	
 }
