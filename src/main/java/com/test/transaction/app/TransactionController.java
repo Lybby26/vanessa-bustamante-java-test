@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.test.transaction.model.FinalReport;
+import com.test.transaction.model.SumTransaction;
 import com.test.transaction.model.Transaction;
 import com.test.transaction.service.TransactionService;
 import com.test.transaction.service.impl.TransactionServiceImpl;
@@ -71,16 +73,28 @@ public class TransactionController {
 	
 	
 	@GetMapping("/sumTransactions/{userId}")
-	public List<Transaction> sumTransaction(@PathVariable String userId) {
-		List<Transaction> tr = new ArrayList<>();
-	
+	public List<SumTransaction> sumTransaction(@PathVariable String userId) {
+		TransactionService transServImpl = new TransactionServiceImpl();
+		List<SumTransaction> tr = new ArrayList<>();
+		try {
+			tr = transServImpl.sumTransactions(userId);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
 		return tr;
 	}
 	
 	
 	@GetMapping("/reportService/{userId}")
-	public List<Transaction> reportService(@PathVariable String userId) {		
-		List<Transaction>  tr = null;
+	public List<FinalReport> reportService(@PathVariable String userId) {
+		TransactionService transServImpl = new TransactionServiceImpl();
+		List<FinalReport>  tr = null;
+		try {
+			tr = transServImpl.getTransactionReportByUser(userId);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 		
 		return tr;
 	}

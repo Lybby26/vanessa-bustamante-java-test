@@ -48,7 +48,7 @@ public class AccessToFile {
 		+ ","+trans.getDescription() + ","+ trans.getAmount() +System.getProperty("line.separator");
 
 		String userDirectory = System.getProperty("user.dir");
-		System.out.println("userDirectory# " +userDirectory);
+
 
 		File newFile = new File(userDirectory + File.separator + "transaction.dat");
 
