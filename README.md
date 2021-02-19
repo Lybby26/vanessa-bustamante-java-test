@@ -7,7 +7,7 @@ How to install:
 
   mvn clean install 
 
-Hot to run:
+How to run:
  Under project directory vanessa-bustamante-java-test/target/
 
 java -jar vanessa-bustamante-java-test-0.0.1-SNAPSHOT.jar
@@ -18,15 +18,20 @@ How to test:
   Receives <user_id> add <transaction_data> params. 
   Add a transaction to the user specified in <user_id> using the information specified in <transaction_data>.
  
-  Request: POST/addTransaction/add/{userId}
+  Request: 
   
-  -without date
+  POST/addTransaction/add/{userId}
+  
+  -without date in request
+  
   curl -d '{"amount":2000,"description":"Transaction description"}' -H 'Content-Type: application/json'  http://localhost:7002/addTransaction/add/456
   
-  - with date
+  - with date in request
+  - 
   curl -d '{"amount":2000,"description":"Transaction description","date":"2020-02-18"}' -H 'Content-Type: application/json'  http://localhost:7002/addTransaction/add/456
  
   Response:
+  
   {
     "transaction_id": "VBADD52d56725-0bba-4ec0-986b-045675145393",
     "amount": 20,
@@ -43,8 +48,11 @@ How to test:
    If the user_id is not the user_id that corresponds with the user_id for the specified transaction, you should return Transaction not found.
    
    Request: 
+   
    GET/showTransaction/{userId}/{transactionId}
+   
    curl -v http://localhost:7002/showTransaction/456/VBADD52d56725-0bba-4ec0-986b-045675145393
+   
    Response:
    [ {
    
@@ -62,8 +70,11 @@ How to test:
    This feature should print all the transactions associated with the user specified by user_id. The transactions should be in chronological order.
   
   Request:    
+  
   GET/listTransactions/{userId}
+  
   curl -v http://localhost:7002/listTransactions/456
+  
   Response:
     [
     {
@@ -85,7 +96,6 @@ How to test:
 
  4) Sum Transactions
   
-   SUM TRANSACTIONS
     Receives <user_id> param.
     This method sum all the transactions associated with the user specified by user_id
     
