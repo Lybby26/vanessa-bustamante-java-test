@@ -25,12 +25,13 @@ public class TransactionServiceImpl implements TransactionService {
 	private static final Logger LOGGER = LoggerFactory.getLogger(TransactionServiceImpl.class);
 
 	@Override
-	public Transaction addTransaction(Transaction transaction) throws Exception {
+	public Transaction addTransaction(Transaction transaction, String userId) throws Exception {
 		// Transaction id generated
 		UUID transactionId = UUID.randomUUID();
 		if (transaction.getDate() == null) {
 		transaction.setDate(LocalDate.now());
 		}
+		transaction.setUser_id(userId);
 		transaction.setTransaction_id("VBADD" + transactionId.toString());
 		// Store data to File
 		AccessToFile.storeTransactionToFile(transaction);
@@ -52,6 +53,9 @@ public class TransactionServiceImpl implements TransactionService {
 		// Getting data from file and filtering by userid
 		List<Transaction> trbyUser = AccessToFile.readFile().stream().filter(t -> t.getUser_id().equals(userid))
 				.collect(Collectors.toList());
+		
+		
+		//Missing order by Date
 
 		return trbyUser;
 	}

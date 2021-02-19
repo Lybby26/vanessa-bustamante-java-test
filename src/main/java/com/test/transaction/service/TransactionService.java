@@ -8,7 +8,7 @@ import com.test.transaction.model.Transaction;
 
 public interface TransactionService {
 	
-	Transaction addTransaction(Transaction transaction) throws Exception;
+	Transaction addTransaction(Transaction transaction, String userId) throws Exception;
 	List<Transaction> showTransaction(String userid, String transactionId) throws Exception;	
 	List<Transaction> listTransactionsByUser(String userid) throws Exception;
 	List<SumTransaction>sumTransactions(String userid) throws Exception;

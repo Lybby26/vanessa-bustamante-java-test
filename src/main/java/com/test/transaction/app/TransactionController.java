@@ -28,9 +28,9 @@ public class TransactionController {
 	public Transaction addTransaction(@PathVariable String userId,@RequestBody Transaction transactionData) {
 		Transaction tr = new Transaction();
 		TransactionService transServImpl = new TransactionServiceImpl();
-		if(TransactionUtils.isValidData(transactionData)) {
+		if(TransactionUtils.isValidData(transactionData, userId)) {
 			try {
-				tr = transServImpl.addTransaction(transactionData);
+				tr = transServImpl.addTransaction(transactionData, userId);
 			} catch (Exception e) {
 
 				LOGGER.error("ERROR: TransactionController::addTransaction:" + e.getMessage());
@@ -48,14 +48,21 @@ public class TransactionController {
 	@GetMapping("/showTransaction/{userId}/{transactionId}")
 	public List<Transaction> showTransaction(@PathVariable String userId,@PathVariable String transactionId) {
 		TransactionService transServImpl = new TransactionServiceImpl();
-		List<Transaction> tr = new ArrayList<>();
+		List<Transaction> trList = new ArrayList<>();
 		try {
-			tr = transServImpl.showTransaction(userId, transactionId);
+			trList = transServImpl.showTransaction(userId, transactionId);
 		} catch (Exception e) {
 			LOGGER.error("ERROR: TransactionController::showTransaction:" + e.getMessage());
 		}
 		
-		return tr;
+		if(trList.isEmpty()) {
+			Transaction trans = new Transaction();
+	        trans.setDescription("Transaction not found");
+	        trList.add(trans);
+		}
+		
+		
+		return trList;
 	}
 	
 	
@@ -103,7 +110,7 @@ public class TransactionController {
 	}
 	
 	
-	@GetMapping("/random_transaction")
+	@GetMapping("/randomTransaction")
 	public Transaction randomTransaction() {	
 	TransactionService transServImpl = new TransactionServiceImpl();
 	Transaction tr = new Transaction();

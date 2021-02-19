@@ -11,10 +11,10 @@ import com.test.transaction.model.Transaction;
 
 public class TransactionUtils {
 	
-	public static boolean isValidData(Transaction tr) {
+	public static boolean isValidData(Transaction tr, String userId) {
 		boolean isSuccess = false;
-		if(tr.getAmount()!=null 
-				&& tr.getUser_id()!= null && !tr.getUser_id().isEmpty()
+		if(tr!=null && tr.getAmount()!=null 
+				&& userId != null && !userId.isEmpty()
 				&& tr.getDescription()!= null && !tr.getDescription().isEmpty()) {
 			isSuccess= true;
 		}	
