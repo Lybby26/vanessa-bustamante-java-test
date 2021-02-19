@@ -18,11 +18,13 @@ How to test:
   Receives <user_id> add <transaction_data> params. 
   Add a transaction to the user specified in <user_id> using the information specified in <transaction_data>.
  
-  Request:
-  POST/addTransaction/add/{userId}
+  Request: POST/addTransaction/add/{userId}
+  
+  -without date
   curl -d '{"amount":2000,"description":"Transaction description"}' -H 'Content-Type: application/json'  http://localhost:7002/addTransaction/add/456
   
-  curl -d '{"amount":2000,"description":"Transaction description","date":"Transaction description"}' -H 'Content-Type: application/json'  http://localhost:7002/addTransaction/add/456
+  - with date
+  curl -d '{"amount":2000,"description":"Transaction description","date":"2020-02-18"}' -H 'Content-Type: application/json'  http://localhost:7002/addTransaction/add/456
  
   Response:
   {
@@ -34,7 +36,7 @@ How to test:
    }
 
 
-  2) Show Transaction
+ 2) Show Transaction
    Receives <user_id> <transaction_id> params.
 
    This feature should return the transaction specified in the transaction_id.
@@ -44,16 +46,18 @@ How to test:
    GET/showTransaction/{userId}/{transactionId}
    curl -v http://localhost:7002/showTransaction/456/VBADD52d56725-0bba-4ec0-986b-045675145393
    Response:
-   [{
+   [ {
+   
     "transaction_id": "VBADD52d56725-0bba-4ec0-986b-045675145393",
     "amount": 20,
     "description": "Transaction desc",
     "date": "2020-02-18",
     "user_id": "456"
+    
    }] 
 
 
-  3) List Transactions
+ 3) List Transactions
    Receives <user_id> param.
    This feature should print all the transactions associated with the user specified by user_id. The transactions should be in chronological order.
   
@@ -61,7 +65,9 @@ How to test:
   GET/listTransactions/{userId}
   curl -v http://localhost:7002/listTransactions/456
   Response:
-    [{
+    [
+    {
+    
         "transaction_id": "VBADD7f16c2d7-f8f5-4505-975e-0f95b109c9a8",
         "amount": 20,
         "description": "Transaction desc",
@@ -77,24 +83,28 @@ How to test:
     }
    ]
 
-  4) Sum Transactions
+ 4) Sum Transactions
   
    SUM TRANSACTIONS
     Receives <user_id> param.
     This method sum all the transactions associated with the user specified by user_id
-     Request:
+    
+    Request:
+    
      GET/sumTransactions/{userId}
+     
       curl -v http://localhost:7002/sumTransactions/253
     
    Response:
    [
+   
      {
         "user_id": "253",
         "sumAm": 120
     }
    ] 
   
-   5) Transactions Report Service
+  5) Transactions Report Service
     Receives <user_id> param.
 
    This command should return all transactions accumulated by week, where the week starts on Friday and finishes on Thursday.
@@ -105,8 +115,10 @@ How to test:
      curl -v http://localhost:7002/reportService/456
     
    Response:
+   
    [
     {
+    
         "user_id": "456",
         "weekStartDate": "2021-01-01",
         "weekFinishDate": "2021-01-07",
@@ -149,15 +161,18 @@ How to test:
 ]
    
    
-   6) Random Single Transaction
+  6) Random Single Transaction
     Doesn't receive params.
     This method return one transaction in a random way. 
     
    Request: 
+  
    GET/randomTransaction 
+   
    curl -v http://localhost:7002/randomTransaction
     
    Response:
+   
    {
     "transaction_id": "VBADD4a9e586e-b31a-4fb0-a424-7bfc3807af05",
     "amount": 20,
