@@ -3,6 +3,8 @@ package com.test.transaction.app;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,6 +21,8 @@ import com.test.transaction.utils.TransactionUtils;
 @RestController
 public class TransactionController {
 	
+	private static final Logger LOGGER = LoggerFactory.getLogger(TransactionController.class);
+	
 
 	@PostMapping("/addTransaction/add/{userId}")
 	public Transaction addTransaction(@PathVariable String userId,@RequestBody Transaction transactionData) {
@@ -28,7 +32,8 @@ public class TransactionController {
 			try {
 				tr = transServImpl.addTransaction(transactionData);
 			} catch (Exception e) {
-				e.printStackTrace();
+
+				LOGGER.error("ERROR: TransactionController::addTransaction:" + e.getMessage());
 			}
 
 		}else {
@@ -47,8 +52,7 @@ public class TransactionController {
 		try {
 			tr = transServImpl.showTransaction(userId, transactionId);
 		} catch (Exception e) {
-
-			e.printStackTrace();
+			LOGGER.error("ERROR: TransactionController::showTransaction:" + e.getMessage());
 		}
 		
 		return tr;
@@ -63,8 +67,7 @@ public class TransactionController {
 		try {
 			tr = transServImpl.listTransactionsByUser(userId);
 		} catch (Exception e) {
-
-			e.printStackTrace();
+			LOGGER.error("ERROR: TransactionController::listTransaction:" + e.getMessage());
 		}
 		
 		return tr;
@@ -79,7 +82,7 @@ public class TransactionController {
 		try {
 			tr = transServImpl.sumTransactions(userId);
 		} catch (Exception e) {
-			e.printStackTrace();
+			LOGGER.error("ERROR: TransactionController::sumTransaction:" + e.getMessage());
 		}
 		
 		return tr;
@@ -93,7 +96,7 @@ public class TransactionController {
 		try {
 			tr = transServImpl.getTransactionReportByUser(userId);
 		} catch (Exception e) {
-			e.printStackTrace();
+			LOGGER.error("ERROR: TransactionController::reportService:" + e.getMessage());
 		}
 		
 		return tr;
@@ -101,9 +104,17 @@ public class TransactionController {
 	
 	
 	@GetMapping("/random_transaction")
-	public Transaction randomTransaction() {		
-		
-		return new Transaction();
+	public Transaction randomTransaction() {	
+	TransactionService transServImpl = new TransactionServiceImpl();
+	Transaction tr = new Transaction();
+	   try {
+		tr = transServImpl.getRandomTransaction();
+	} catch (Exception e) {
+		LOGGER.error("ERROR: TransactionController::randomTransaction:" + e);
+	}
+	
+	
+		return tr;
 	}
 	
 	

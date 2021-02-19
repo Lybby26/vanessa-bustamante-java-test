@@ -7,21 +7,27 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.test.transaction.model.Transaction;
 
 public class AccessToFile {
-	
+	private static final String fileName = "transaction.dat";
+	private static final Logger LOGGER = LoggerFactory.getLogger(AccessToFile.class);
 
 	public static List<Transaction> readFile() throws FileNotFoundException, IOException {
 		
 		List<Transaction> transRec = new ArrayList<>();
 		Transaction trans = null;
 		
-		try (BufferedReader br = new BufferedReader(new FileReader("transaction.dat"))) {
+		try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
 		    String line;
 		    while ((line = br.readLine()) != null) {
 		    	
@@ -41,16 +47,15 @@ public class AccessToFile {
 		return transRec;
 	}
 	
-	public static String storeToFile(Transaction trans) {
+	public static String storeTransactionToFile(Transaction trans) {
 	try {
 		   
-		String content = trans.getTransaction_id() + "," + trans.getUser_id() + "," + trans.getDate()
-		+ ","+trans.getDescription() + ","+ trans.getAmount() +System.getProperty("line.separator");
+		String content = TransactionUtils.getFormattedLine(trans);
 
 		String userDirectory = System.getProperty("user.dir");
+		LOGGER.debug("userDirectory: "+userDirectory);
 
-
-		File newFile = new File(userDirectory + File.separator + "transaction.dat");
+		File newFile = new File(userDirectory + File.separator + fileName);
 
         if (!newFile.exists()) {
         	newFile.createNewFile();
@@ -60,14 +65,40 @@ public class AccessToFile {
         fw.append(content);
         fw.close();
 
-        return "done";
+       
+        return "Success";
 
     } catch (IOException e) {
-    	System.out.println(e.getMessage());
+    	LOGGER.error("AccessToFile::storeTransactionToFile: "+ e.getMessage());
         return e.getMessage();
     }
 
 }
+	
+	
+	public static Transaction readRandomLine() throws IOException {
+		
+		Transaction tr = null;
+
+		List<String> allFile = Files.readAllLines(Paths.get(fileName));
+
+		int lines = allFile.size();
+		int randomNumber = TransactionUtils.getRandomLine(0, lines);
+
+		String randomLine = Files.readAllLines(Paths.get(fileName)).get(randomNumber);
+
+		String[] rLine = randomLine.split(",");
+
+		// records.add(Arrays.asList(values));
+		tr = new Transaction();
+		tr.setTransaction_id(rLine[0]);
+		tr.setUser_id(rLine[1]);
+		tr.setDate(LocalDate.parse(rLine[2]));
+		tr.setDescription(rLine[3]);
+		tr.setAmount(new BigDecimal(rLine[4]));
+
+		return tr;
+	}
 
 
 }

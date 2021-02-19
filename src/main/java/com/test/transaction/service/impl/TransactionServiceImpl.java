@@ -10,6 +10,9 @@ import java.util.Map.Entry;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.test.transaction.model.FinalReport;
 import com.test.transaction.model.SumTransaction;
 import com.test.transaction.model.Transaction;
@@ -19,15 +22,19 @@ import com.test.transaction.utils.AccessToFile;
 import com.test.transaction.utils.TransactionUtils;
 
 public class TransactionServiceImpl implements TransactionService {
+	private static final Logger LOGGER = LoggerFactory.getLogger(TransactionServiceImpl.class);
 
 	@Override
 	public Transaction addTransaction(Transaction transaction) throws Exception {
 		// Transaction id generated
 		UUID transactionId = UUID.randomUUID();
+		if (transaction.getDate() == null) {
 		transaction.setDate(LocalDate.now());
+		}
 		transaction.setTransaction_id("VBADD" + transactionId.toString());
 		// Store data to File
-		AccessToFile.storeToFile(transaction);
+		AccessToFile.storeTransactionToFile(transaction);
+		LOGGER.info(transaction.getTransaction_id() + " Transaction stored in file");
 		return transaction;
 	}
 
@@ -130,8 +137,9 @@ public class TransactionServiceImpl implements TransactionService {
 
 	@Override
 	public Transaction getRandomTransaction() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		Transaction tr = new Transaction();		
+		tr =AccessToFile.readRandomLine();
+		return tr;
 	}
 
 }

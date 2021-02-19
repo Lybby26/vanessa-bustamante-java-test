@@ -5,6 +5,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
 import java.util.List;
+import java.util.Random;
 
 import com.test.transaction.model.Transaction;
 
@@ -63,6 +64,18 @@ public class TransactionUtils {
 		
 		return finishWeek;
 		
+	}
+	
+	
+	public static int getRandomLine(int min, int max){
+	    Random random = new Random();
+	    return random.ints(min,(max)).findFirst().getAsInt();
+	}
+	
+	
+	public static String getFormattedLine(Transaction tr) {
+	return 	tr.getTransaction_id() + "," + tr.getUser_id() + "," + tr.getDate()
+		+ ","+tr.getDescription() + ","+ tr.getAmount() +System.getProperty("line.separator");
 	}
 	
 }
