@@ -1,12 +1,12 @@
-package com.test.transaction.service;
+package com.vb.transaction.service;
 
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
-import com.test.transaction.model.FinalReport;
-import com.test.transaction.model.SumTransaction;
-import com.test.transaction.model.Transaction;
+import com.vb.transaction.model.FinalReport;
+import com.vb.transaction.model.SumTransaction;
+import com.vb.transaction.model.Transaction;
 
 @Repository
 public interface TransactionService {

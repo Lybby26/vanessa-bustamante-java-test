@@ -1,4 +1,4 @@
-package com.test.transaction.controller;
+package com.vb.transaction.controller;
 
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -23,12 +23,12 @@ import org.mockito.Mockito;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 
-import com.test.transaction.model.FinalReport;
-import com.test.transaction.model.SumTransaction;
-import com.test.transaction.model.Transaction;
-import com.test.transaction.model.TransactionReport;
-import com.test.transaction.service.TransactionService;
-import com.test.transaction.utils.TransactionUtils;
+import com.vb.transaction.model.FinalReport;
+import com.vb.transaction.model.SumTransaction;
+import com.vb.transaction.model.Transaction;
+import com.vb.transaction.model.TransactionReport;
+import com.vb.transaction.service.TransactionService;
+import com.vb.transaction.utils.TransactionUtils;
 
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)

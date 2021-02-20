@@ -1,4 +1,4 @@
-package com.test.transaction.utils;
+package com.vb.transaction.utils;
 
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
@@ -7,7 +7,7 @@ import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.Random;
 
-import com.test.transaction.model.Transaction;
+import com.vb.transaction.model.Transaction;
 
 public class TransactionUtils {
 	

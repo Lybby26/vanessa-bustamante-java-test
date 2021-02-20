@@ -1,4 +1,4 @@
-package com.test.transaction.model;
+package com.vb.transaction.model;
 
 import java.math.BigDecimal;
 

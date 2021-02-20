@@ -1,4 +1,4 @@
-package com.test.transaction.utils;
+package com.vb.transaction.utils;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -18,7 +18,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
-import com.test.transaction.model.Transaction;
+import com.vb.transaction.model.Transaction;
 
 //@Service("accessToFile")
 @Repository
