@@ -1,10 +1,12 @@
-package com.test.transaction.app;
+package com.test.transaction.controller;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,11 +17,13 @@ import com.test.transaction.model.FinalReport;
 import com.test.transaction.model.SumTransaction;
 import com.test.transaction.model.Transaction;
 import com.test.transaction.service.TransactionService;
-import com.test.transaction.service.impl.TransactionServiceImpl;
 import com.test.transaction.utils.TransactionUtils;
 
 @RestController
 public class TransactionController {
+	
+	@Autowired
+	private TransactionService transactionService;
 	
 	private static final Logger LOGGER = LoggerFactory.getLogger(TransactionController.class);
 	
@@ -27,10 +31,10 @@ public class TransactionController {
 	@PostMapping("/addTransaction/add/{userId}")
 	public Transaction addTransaction(@PathVariable String userId,@RequestBody Transaction transactionData) {
 		Transaction tr = new Transaction();
-		TransactionService transServImpl = new TransactionServiceImpl();
+		//TransactionService transServImpl = new TransactionServiceImpl();
 		if(TransactionUtils.isValidData(transactionData, userId)) {
 			try {
-				tr = transServImpl.addTransaction(transactionData, userId);
+				tr = transactionService.addTransaction(transactionData, userId);
 			} catch (Exception e) {
 
 				LOGGER.error("ERROR: TransactionController::addTransaction:" + e.getMessage());
@@ -47,10 +51,10 @@ public class TransactionController {
 
 	@GetMapping("/showTransaction/{userId}/{transactionId}")
 	public List<Transaction> showTransaction(@PathVariable String userId,@PathVariable String transactionId) {
-		TransactionService transServImpl = new TransactionServiceImpl();
+		
 		List<Transaction> trList = new ArrayList<>();
 		try {
-			trList = transServImpl.showTransaction(userId, transactionId);
+			trList = transactionService.showTransaction(userId, transactionId);
 		} catch (Exception e) {
 			LOGGER.error("ERROR: TransactionController::showTransaction:" + e.getMessage());
 		}
@@ -69,10 +73,10 @@ public class TransactionController {
 
 	@GetMapping("/listTransactions/{userId}")
 	public List <Transaction> listTransaction(@PathVariable String userId) {		
-		TransactionService transServImpl = new TransactionServiceImpl();
+
 		List <Transaction> tr = new ArrayList<Transaction>();
 		try {
-			tr = transServImpl.listTransactionsByUser(userId);
+			tr = transactionService.listTransactionsByUser(userId);
 		} catch (Exception e) {
 			LOGGER.error("ERROR: TransactionController::listTransaction:" + e.getMessage());
 		}
@@ -84,10 +88,10 @@ public class TransactionController {
 	
 	@GetMapping("/sumTransactions/{userId}")
 	public List<SumTransaction> sumTransaction(@PathVariable String userId) {
-		TransactionService transServImpl = new TransactionServiceImpl();
+		//TransactionService transServImpl = new TransactionServiceImpl();
 		List<SumTransaction> tr = new ArrayList<>();
 		try {
-			tr = transServImpl.sumTransactions(userId);
+			tr = transactionService.sumTransactions(userId);
 		} catch (Exception e) {
 			LOGGER.error("ERROR: TransactionController::sumTransaction:" + e.getMessage());
 		}
@@ -98,10 +102,9 @@ public class TransactionController {
 	
 	@GetMapping("/reportService/{userId}")
 	public List<FinalReport> reportService(@PathVariable String userId) {
-		TransactionService transServImpl = new TransactionServiceImpl();
 		List<FinalReport>  tr = null;
 		try {
-			tr = transServImpl.getTransactionReportByUser(userId);
+			tr = transactionService.getTransactionReportByUser(userId);
 		} catch (Exception e) {
 			LOGGER.error("ERROR: TransactionController::reportService:" + e.getMessage());
 		}
@@ -112,10 +115,9 @@ public class TransactionController {
 	
 	@GetMapping("/randomTransaction")
 	public Transaction randomTransaction() {	
-	TransactionService transServImpl = new TransactionServiceImpl();
 	Transaction tr = new Transaction();
 	   try {
-		tr = transServImpl.getRandomTransaction();
+		tr = transactionService.getRandomTransaction();
 	} catch (Exception e) {
 		LOGGER.error("ERROR: TransactionController::randomTransaction:" + e);
 	}

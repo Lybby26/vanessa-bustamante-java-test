@@ -23,4 +23,12 @@ public class SumTransaction {
 		this.sumAm = sumAm;
 	}
 
+	@Override
+	public String toString() {
+		return "SumTransaction [user_id=" + user_id + ", sumAm=" + sumAm + "]";
+	}
+
+	
+	
+	
 }

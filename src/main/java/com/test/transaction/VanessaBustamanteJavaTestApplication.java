@@ -1,4 +1,4 @@
-package com.test.transaction.app;
+package com.test.transaction;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

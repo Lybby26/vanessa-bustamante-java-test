@@ -12,6 +12,8 @@ import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.test.transaction.model.FinalReport;
 import com.test.transaction.model.SumTransaction;
@@ -21,7 +23,11 @@ import com.test.transaction.service.TransactionService;
 import com.test.transaction.utils.AccessToFile;
 import com.test.transaction.utils.TransactionUtils;
 
+@Service("transactionService")
 public class TransactionServiceImpl implements TransactionService {
+	
+	@Autowired
+	private AccessToFile accessToFile;
 	private static final Logger LOGGER = LoggerFactory.getLogger(TransactionServiceImpl.class);
 
 	@Override
@@ -34,15 +40,20 @@ public class TransactionServiceImpl implements TransactionService {
 		transaction.setUser_id(userId);
 		transaction.setTransaction_id("VBADD" + transactionId.toString());
 		// Store data to File
-		AccessToFile.storeTransactionToFile(transaction);
+
+		if(accessToFile.storeTransactionToFile(transaction).equals("Success")) {
 		LOGGER.info(transaction.getTransaction_id() + " Transaction stored in file");
+		}else {
+			transaction.setDescription("ERROR: An exception occurred saving Transaccion");
+			LOGGER.error("ERROR: An exception occurred saving Transaccion "+transaction.getTransaction_id() + " user id: " + userId);
+		}
 		return transaction;
 	}
 
 	@Override
 	public List<Transaction> showTransaction(String userid, String transactionId) throws Exception {
 		// Getting data from file and filtering by userid and transaction id
-		List<Transaction> trbyUser = AccessToFile.readFile().stream()
+		List<Transaction> trbyUser = accessToFile.readFile().stream()
 				.filter(t -> t.getUser_id().equals(userid) && t.getTransaction_id().equals(transactionId))
 				.collect(Collectors.toList());
 		return trbyUser;
@@ -51,7 +62,7 @@ public class TransactionServiceImpl implements TransactionService {
 	@Override
 	public List<Transaction> listTransactionsByUser(String userid) throws Exception {
 		// Getting data from file and filtering by userid
-		List<Transaction> trbyUser = AccessToFile.readFile().stream().filter(t -> t.getUser_id().equals(userid))
+		List<Transaction> trbyUser = accessToFile.readFile().stream().filter(t -> t.getUser_id().equals(userid))
 				.collect(Collectors.toList());
 		
 		
@@ -66,7 +77,7 @@ public class TransactionServiceImpl implements TransactionService {
 		SumTransaction sumTrans = new SumTransaction();
 
 		// Getting data from file
-		List<Transaction> fileToRead = AccessToFile.readFile();
+		List<Transaction> fileToRead = accessToFile.readFile();
 
 		// Filtering by User
 		List<Transaction> trbyUser = fileToRead.stream().filter(t -> t.getUser_id().equals(userid))
@@ -87,7 +98,7 @@ public class TransactionServiceImpl implements TransactionService {
 		List<FinalReport> finalReport = new ArrayList<>();
 		FinalReport frepFinal = new FinalReport();
 		// Get Data from file
-		List<Transaction> trbyUser = AccessToFile.readFile().stream().filter(t -> t.getUser_id().equals(userid))
+		List<Transaction> trbyUser = accessToFile.readFile().stream().filter(t -> t.getUser_id().equals(userid))
 				.collect(Collectors.toList());
 
 		List<TransactionReport> listTr = new ArrayList<>();
@@ -142,7 +153,7 @@ public class TransactionServiceImpl implements TransactionService {
 	@Override
 	public Transaction getRandomTransaction() throws Exception {
 		Transaction tr = new Transaction();		
-		tr =AccessToFile.readRandomLine();
+		tr =accessToFile.readRandomLine();
 		return tr;
 	}
 

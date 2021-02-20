@@ -57,4 +57,13 @@ public class FinalReport {
 		this.totalAmount = totalAmount;
 	}
 
+	@Override
+	public String toString() {
+		return "FinalReport [user_id=" + user_id + ", weekStartDate=" + weekStartDate + ", weekFinishDate="
+				+ weekFinishDate + ", quantity=" + quantity + ", weekAmountSum=" + weekAmountSum + ", totalAmount="
+				+ totalAmount + "]";
+	}
+
+	
+	
 }
