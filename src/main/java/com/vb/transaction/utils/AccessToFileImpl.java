@@ -92,7 +92,7 @@ public  List<Transaction> readFile() throws FileNotFoundException, IOException {
 			int lines = allFile.size();
 			int randomNumber = TransactionUtils.getRandomLine(0, lines);
 
-			String randomLine = Files.readAllLines(Paths.get(fileName)).get(randomNumber);
+			String randomLine = allFile.get(randomNumber);
 
 			String[] rLine = randomLine.split(",");
 
