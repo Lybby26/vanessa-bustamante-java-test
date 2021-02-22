@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.Map.Entry;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -66,8 +67,6 @@ public class TransactionServiceImpl implements TransactionService {
 		List<Transaction> trbyUser = accessToFile.readFile().stream().filter(t -> t.getUser_id().equals(userid))
 				.collect(Collectors.toList());
 		
-		
-		//Missing order by Date
 		Collections.sort(trbyUser);
 
 		return trbyUser;
@@ -115,13 +114,8 @@ public class TransactionServiceImpl implements TransactionService {
 			listTr.add(trR);
 		}
 
-		// Collections.sort(listTr);
-
 		Map<LocalDate, List<TransactionReport>> groupByPriceMap = listTr.stream()
-				.collect(Collectors.groupingBy(TransactionReport::getWeekStartDate));
-		// Ordering map by weekStartDay after groupBy
-		groupByPriceMap = groupByPriceMap.entrySet().stream().sorted(Map.Entry.comparingByKey()).collect(Collectors
-				.toMap(Map.Entry::getKey, Map.Entry::getValue, (oldValue, newValue) -> oldValue, LinkedHashMap::new));
+				.collect(Collectors.groupingBy(TransactionReport::getWeekStartDate, TreeMap::new, Collectors.toList()));
 
 		BigDecimal totalAmount = new BigDecimal(0);
 

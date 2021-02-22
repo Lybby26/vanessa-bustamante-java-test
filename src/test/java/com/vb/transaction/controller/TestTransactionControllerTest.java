@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 import java.util.Map.Entry;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Assertions;
@@ -339,11 +340,12 @@ class TestTransactionControllerTest {
 
 
 		Map<LocalDate, List<TransactionReport>> groupByPriceMap = listTr.stream()
-				.collect(Collectors.groupingBy(TransactionReport::getWeekStartDate));
+				.collect(Collectors.groupingBy(TransactionReport::getWeekStartDate, TreeMap::new, Collectors.toList()));
+		
 		
 		// Ordering map by weekStartDay after groupBy
-		groupByPriceMap = groupByPriceMap.entrySet().stream().sorted(Map.Entry.comparingByKey()).collect(Collectors
-				.toMap(Map.Entry::getKey, Map.Entry::getValue, (oldValue, newValue) -> oldValue, LinkedHashMap::new));
+		/*groupByPriceMap = groupByPriceMap.entrySet().stream().sorted(Map.Entry.comparingByKey()).collect(Collectors
+				.toMap(Map.Entry::getKey, Map.Entry::getValue, (oldValue, newValue) -> oldValue, LinkedHashMap::new));*/
 
 		BigDecimal totalAmount = new BigDecimal(0);
 
