@@ -3,6 +3,7 @@ package com.vb.transaction.service.impl;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -67,6 +68,7 @@ public class TransactionServiceImpl implements TransactionService {
 		
 		
 		//Missing order by Date
+		Collections.sort(trbyUser);
 
 		return trbyUser;
 	}

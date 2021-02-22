@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -284,6 +285,7 @@ class TestTransactionControllerTest {
 		List<Transaction> trbyUser = trList.stream().filter(t -> t.getUser_id().equals(userid))
 				.collect(Collectors.toList());
 		
+		Collections.sort(trbyUser);
 		System.out.println("######LIST TRANSACTION#####");
 		trbyUser.forEach(t -> System.out.println(t));
 

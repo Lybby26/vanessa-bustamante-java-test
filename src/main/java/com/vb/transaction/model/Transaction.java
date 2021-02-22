@@ -3,7 +3,7 @@ package com.vb.transaction.model;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-public class Transaction {
+public class Transaction implements Comparable<Transaction>{
 	
 	private  String transaction_id;
 	private  BigDecimal amount;
@@ -73,6 +73,11 @@ public class Transaction {
 	public String toString() {
 		return "Transaction [transaction_id=" + transaction_id + ", amount=" + amount + ", description=" + description
 				+ ", date=" + date + ", user_id=" + user_id + "]";
+	}
+
+	@Override
+	public int compareTo(Transaction o) {
+		return date.compareTo(o.date);
 	}
 
 }
