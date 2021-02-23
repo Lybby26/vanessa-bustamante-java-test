@@ -6,11 +6,11 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.vb.transaction.model.FinalReport;
@@ -20,6 +20,7 @@ import com.vb.transaction.service.TransactionService;
 import com.vb.transaction.utils.TransactionUtils;
 
 @RestController
+@RequestMapping("/transaction/v1")
 public class TransactionController {
 	
 	@Autowired
@@ -28,7 +29,7 @@ public class TransactionController {
 	private static final Logger LOGGER = LoggerFactory.getLogger(TransactionController.class);
 	
 
-	@PostMapping("/addTransaction/add/{userId}")
+	@PostMapping("/add/{userId}")
 	public Transaction addTransaction(@PathVariable String userId,@RequestBody Transaction transactionData) {
 		Transaction tr = new Transaction();
 		//TransactionService transServImpl = new TransactionServiceImpl();
@@ -49,7 +50,7 @@ public class TransactionController {
 	
 	
 
-	@GetMapping("/showTransaction/{userId}/{transactionId}")
+	@GetMapping("/show/{userId}/{transactionId}")
 	public List<Transaction> showTransaction(@PathVariable String userId,@PathVariable String transactionId) {
 		
 		List<Transaction> trList = new ArrayList<>();
@@ -72,7 +73,7 @@ public class TransactionController {
 	
 	
 
-	@GetMapping("/listTransactions/{userId}")
+	@GetMapping("/list/{userId}")
 	public List <Transaction> listTransaction(@PathVariable String userId) {		
 
 		List <Transaction> tr = new ArrayList<Transaction>();
@@ -88,7 +89,7 @@ public class TransactionController {
 	
 	
 	
-	@GetMapping("/sumTransactions/{userId}")
+	@GetMapping("/sum/{userId}")
 	public List<SumTransaction> sumTransaction(@PathVariable String userId) {
 		//TransactionService transServImpl = new TransactionServiceImpl();
 		List<SumTransaction> tr = new ArrayList<>();
@@ -103,7 +104,7 @@ public class TransactionController {
 	}
 	
 	
-	@GetMapping("/reportService/{userId}")
+	@GetMapping("/report/{userId}")
 	public List<FinalReport> reportService(@PathVariable String userId) {
 		List<FinalReport>  tr = null;
 		try {
@@ -117,7 +118,7 @@ public class TransactionController {
 	}
 	
 	
-	@GetMapping("/randomTransaction")
+	@GetMapping("/random")
 	public Transaction randomTransaction() {	
 	Transaction tr = new Transaction();
 	   try {
