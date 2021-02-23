@@ -20,16 +20,16 @@ java -jar vanessa-bustamante-java-test-0.0.1-SNAPSHOT.jar
  
   Request: 
   
-  POST/transaction/v1/add/{userId}
+  POST/transaction/v1/{userId}/add
   
   -without date in request
  
   
-     curl -d '{"amount":2000,"description":"Transaction description"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+     curl -d '{"amount":2000,"description":"Transaction description"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
   
   - Specifying the date in the request 
  
-     curl -d '{"amount":2000,"description":"Transaction description","date":"2020-02-18"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+     curl -d '{"amount":2000,"description":"Transaction description","date":"2020-02-18"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
  
   Response:
   
@@ -194,39 +194,39 @@ java -jar vanessa-bustamante-java-test-0.0.1-SNAPSHOT.jar
 #Insert below data to test funtionality of Service Report:
 
 
-	curl -d '{"amount":100,"description":"Transaction description", "date": "2021-02-03"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":100,"description":"Transaction description", "date": "2021-02-03"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-02-01"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-02-01"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-01-01"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":500,"description":"Transaction description", "date": "2021-01-01"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":12.33,"description":"Transaction description", "date": "2021-02-13"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":12.33,"description":"Transaction description", "date": "2021-02-13"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":30,"description":"Transaction description", "date": "2021-01-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":30,"description":"Transaction description", "date": "2021-01-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":2000,"description":"Transaction description", "date": "2021-02-08"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":2000,"description":"Transaction description", "date": "2021-02-08"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":50,"description":"Transaction description", "date": "2021-01-01"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":50,"description":"Transaction description", "date": "2021-01-01"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":10,"description":"Transaction description", "date": "2021-01-26"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":10,"description":"Transaction description", "date": "2021-01-26"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":10,"description":"Transaction description", "date": "2021-01-20"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":10,"description":"Transaction description", "date": "2021-01-20"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":2000,"description":"Transaction description", "date": "2021-01-28"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":2000,"description":"Transaction description", "date": "2021-01-28"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":100,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":100,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":1200,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":1200,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
-	curl -d '{"amount":5,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/add/456
+	curl -d '{"amount":5,"description":"Transaction description", "date": "2021-02-15"}' -H 'Content-Type: application/json'  http://localhost:7002/transaction/v1/456/add
 
 Then run reportService/456
 

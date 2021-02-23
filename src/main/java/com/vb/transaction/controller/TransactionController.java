@@ -29,7 +29,7 @@ public class TransactionController {
 	private static final Logger LOGGER = LoggerFactory.getLogger(TransactionController.class);
 	
 
-	@PostMapping("/add/{userId}")
+	@PostMapping("/{userId}/add")
 	public Transaction addTransaction(@PathVariable String userId,@RequestBody Transaction transactionData) {
 		Transaction tr = new Transaction();
 		//TransactionService transServImpl = new TransactionServiceImpl();
