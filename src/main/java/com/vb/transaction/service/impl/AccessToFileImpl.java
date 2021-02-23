@@ -1,4 +1,4 @@
-package com.vb.transaction.utils;
+package com.vb.transaction.service.impl;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -16,9 +16,10 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
-import org.springframework.stereotype.Service;
 
 import com.vb.transaction.model.Transaction;
+import com.vb.transaction.service.AccessToFile;
+import com.vb.transaction.utils.TransactionUtils;
 
 //@Service("accessToFile")
 @Repository
@@ -27,26 +28,28 @@ public class AccessToFileImpl implements AccessToFile{
 	private static final Logger LOGGER = LoggerFactory.getLogger(AccessToFile.class);
 	
 public  List<Transaction> readFile() throws FileNotFoundException, IOException {
-		
-		List<Transaction> transRec = new ArrayList<>();
-		Transaction trans = null;
-		
-		try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
-		    String line;
-		    while ((line = br.readLine()) != null) {
-		    	
-		        String[] values = line.split(",");
-		       // records.add(Arrays.asList(values));
-		        trans = new Transaction();
-		        trans.setTransaction_id(values[0]);
-		        trans.setUser_id(values[1]);
-		        trans.setDate( LocalDate.parse(values[2]));
-		        trans.setDescription(values[3]); 
-		        trans.setAmount(new BigDecimal(values[4]));
-		        
-		        transRec.add(trans);
-		    }
+
+	List<Transaction> transRec = new ArrayList<>();
+	Transaction trans = null;
+
+	try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+		String line;
+		while ((line = br.readLine()) != null) {
+
+			String[] values = line.split(",");
+			if (values.length > 0) {
+				// records.add(Arrays.asList(values));
+				trans = new Transaction();
+				trans.setTransaction_id(values[0]);
+				trans.setUser_id(values.length >= 2 ? values[1] : "");
+				trans.setDate(values.length >= 3 && !values[2].isEmpty() ? LocalDate.parse(values[2]) : null);
+				trans.setDescription(values.length >= 4 ? values[3] : "");
+				trans.setAmount(values.length >= 5 && !values[4].isEmpty()? new BigDecimal(values[4]) : new BigDecimal(0));
+
+				transRec.add(trans);
+			}
 		}
+	}
 		
 		return transRec;
 	}
@@ -68,9 +71,7 @@ public  List<Transaction> readFile() throws FileNotFoundException, IOException {
         
         FileWriter fw = new FileWriter(newFile.getAbsoluteFile(), true);
         fw.append(content);
-        fw.close();
-
-       
+        fw.close();       
         result= "Success";
 
     } catch (IOException e) {
@@ -95,14 +96,16 @@ public  List<Transaction> readFile() throws FileNotFoundException, IOException {
 			String randomLine = allFile.get(randomNumber);
 
 			String[] rLine = randomLine.split(",");
+			if (rLine.length > 0) {
 
 			// records.add(Arrays.asList(values));
 			tr = new Transaction();
 			tr.setTransaction_id(rLine[0]);
-			tr.setUser_id(rLine[1]);
-			tr.setDate(LocalDate.parse(rLine[2]));
-			tr.setDescription(rLine[3]);
-			tr.setAmount(new BigDecimal(rLine[4]));
+			tr.setUser_id(rLine.length >= 2 ?rLine[1]:"");
+			tr.setDate(rLine.length >= 3 && !rLine[2].isEmpty()?LocalDate.parse(rLine[2]):null);
+			tr.setDescription(rLine.length >= 4 ?rLine[3]:"");
+			tr.setAmount(rLine.length >= 5 && !rLine[4].isEmpty()?new BigDecimal(rLine[4]): new BigDecimal(0));
+			}
 		}
 
 		return tr;

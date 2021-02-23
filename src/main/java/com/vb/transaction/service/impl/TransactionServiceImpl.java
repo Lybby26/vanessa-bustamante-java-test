@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -21,8 +20,8 @@ import com.vb.transaction.model.FinalReport;
 import com.vb.transaction.model.SumTransaction;
 import com.vb.transaction.model.Transaction;
 import com.vb.transaction.model.TransactionReport;
+import com.vb.transaction.service.AccessToFile;
 import com.vb.transaction.service.TransactionService;
-import com.vb.transaction.utils.AccessToFile;
 import com.vb.transaction.utils.TransactionUtils;
 
 @Service("transactionService")
@@ -99,7 +98,7 @@ public class TransactionServiceImpl implements TransactionService {
 		List<FinalReport> finalReport = new ArrayList<>();
 		FinalReport frepFinal = new FinalReport();
 		// Get Data from file
-		List<Transaction> trbyUser = accessToFile.readFile().stream().filter(t -> t.getUser_id().equals(userid))
+		List<Transaction> trbyUser = accessToFile.readFile().stream().filter(t -> t.getUser_id().equals(userid) && t.getDate() != null)
 				.collect(Collectors.toList());
 
 		List<TransactionReport> listTr = new ArrayList<>();

@@ -34,34 +34,40 @@ public class TransactionUtils {
 	
 	
 	public static LocalDate getWeekStartDate(LocalDate date) {
-		LocalDate startWeek= date.with(TemporalAdjusters.previousOrSame(DayOfWeek.FRIDAY));	
-		LocalDate firstDayM = date.with(TemporalAdjusters.firstDayOfMonth());
-		LocalDate lastDayM = date.with(TemporalAdjusters.lastDayOfMonth());	
-		
-		if ( !startWeek.isAfter(firstDayM) || !startWeek.isBefore(lastDayM)  ) {
-			
-			if(startWeek.isBefore(lastDayM)) {				
-				startWeek = firstDayM;
+		LocalDate startWeek = null;
+		if (date != null) {
+			startWeek = date.with(TemporalAdjusters.previousOrSame(DayOfWeek.FRIDAY));
+			LocalDate firstDayM = date.with(TemporalAdjusters.firstDayOfMonth());
+			LocalDate lastDayM = date.with(TemporalAdjusters.lastDayOfMonth());
+
+			if (!startWeek.isAfter(firstDayM) || !startWeek.isBefore(lastDayM)) {
+
+				if (startWeek.isBefore(lastDayM)) {
+					startWeek = firstDayM;
+				}
+
 			}
-		
 		}
 		return startWeek;	
 	}
 	
 	
 	public static LocalDate getWeekEndDate(LocalDate date) {
-		LocalDate finishWeek= date.with(TemporalAdjusters.nextOrSame(DayOfWeek.THURSDAY));
-		
-		LocalDate firstDayM = date.with(TemporalAdjusters.firstDayOfMonth());
-		LocalDate lastDayM = date.with(TemporalAdjusters.lastDayOfMonth());
-			
-		if ( !finishWeek.isAfter(firstDayM) || !finishWeek.isBefore(lastDayM)  ) {			
-			if(finishWeek.isAfter(lastDayM)) {				
-				finishWeek = lastDayM;
+
+		LocalDate finishWeek = null;
+		if (date != null) {
+			finishWeek = date.with(TemporalAdjusters.nextOrSame(DayOfWeek.THURSDAY));
+
+			LocalDate firstDayM = date.with(TemporalAdjusters.firstDayOfMonth());
+			LocalDate lastDayM = date.with(TemporalAdjusters.lastDayOfMonth());
+
+			if (!finishWeek.isAfter(firstDayM) || !finishWeek.isBefore(lastDayM)) {
+				if (finishWeek.isAfter(lastDayM)) {
+					finishWeek = lastDayM;
+				}
+
 			}
-		
 		}
-		
 		return finishWeek;
 		
 	}

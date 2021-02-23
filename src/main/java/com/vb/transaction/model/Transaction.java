@@ -77,7 +77,11 @@ public class Transaction implements Comparable<Transaction>{
 
 	@Override
 	public int compareTo(Transaction o) {
-		return date.compareTo(o.date);
+		if (date!= null && o.date != null) {
+			return date.compareTo(o.date);
+		} else {
+			return -1;
+		}
 	}
 
 }

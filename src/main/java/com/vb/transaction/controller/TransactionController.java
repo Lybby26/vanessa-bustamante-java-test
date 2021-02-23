@@ -36,7 +36,7 @@ public class TransactionController {
 			try {
 				tr = transactionService.addTransaction(transactionData, userId);
 			} catch (Exception e) {
-
+				e.printStackTrace();
 				LOGGER.error("ERROR: TransactionController::addTransaction:" + e.getMessage());
 			}
 
@@ -56,6 +56,7 @@ public class TransactionController {
 		try {
 			trList = transactionService.showTransaction(userId, transactionId);
 		} catch (Exception e) {
+			e.printStackTrace();
 			LOGGER.error("ERROR: TransactionController::showTransaction:" + e.getMessage());
 		}
 		
@@ -78,6 +79,7 @@ public class TransactionController {
 		try {
 			tr = transactionService.listTransactionsByUser(userId);
 		} catch (Exception e) {
+			e.printStackTrace();
 			LOGGER.error("ERROR: TransactionController::listTransaction:" + e.getMessage());
 		}
 		
@@ -93,6 +95,7 @@ public class TransactionController {
 		try {
 			tr = transactionService.sumTransactions(userId);
 		} catch (Exception e) {
+			e.printStackTrace();
 			LOGGER.error("ERROR: TransactionController::sumTransaction:" + e.getMessage());
 		}
 		
@@ -106,6 +109,7 @@ public class TransactionController {
 		try {
 			tr = transactionService.getTransactionReportByUser(userId);
 		} catch (Exception e) {
+			e.printStackTrace();
 			LOGGER.error("ERROR: TransactionController::reportService:" + e.getMessage());
 		}
 		
@@ -119,6 +123,7 @@ public class TransactionController {
 	   try {
 		tr = transactionService.getRandomTransaction();
 	} catch (Exception e) {
+		e.printStackTrace();
 		LOGGER.error("ERROR: TransactionController::randomTransaction:" + e);
 	}
 	
